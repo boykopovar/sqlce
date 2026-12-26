@@ -1,6 +1,8 @@
 #include "sdf/parsing/SdfPageCipher.hpp"
 
 #include <stdexcept>
+#include <codecvt>
+#include <locale>
 
 #include "sdf/infrastructure/AesCbc.hpp"
 #include "sdf/infrastructure/BinaryReader.hpp"
@@ -18,12 +20,26 @@ namespace
 
 std::vector<std::uint8_t> ToUtf16Le(const std::string& password)
 {
-    std::vector<std::uint8_t> encoded;
-    encoded.reserve(password.size() * 2);
-    for (const char character : password)
+    std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> converter;
+    std::u16string units;
+    try
     {
-        encoded.push_back(static_cast<std::uint8_t>(character));
-        encoded.push_back(0x00);
+        units = converter.from_bytes(password);
+    }
+    catch (const std::range_error&)
+    {
+        throw std::invalid_argument("password must be valid UTF-8");
+    }
+    if (units.size() > MaxPasswordLength)
+    {
+        throw std::invalid_argument("password exceeds maximum supported length");
+    }
+    std::vector<std::uint8_t> encoded;
+    encoded.reserve(units.size() * 2);
+    for (const char16_t unit : units)
+    {
+        encoded.push_back(static_cast<std::uint8_t>(unit));
+        encoded.push_back(static_cast<std::uint8_t>(unit >> 8));
     }
     return encoded;
 }
@@ -75,11 +91,6 @@ domain::FormatVersion SdfPageCipher::ReadFormatVersion(std::span<const std::uint
 SdfPageCipher::SdfPageCipher(std::span<const std::uint8_t> page0, std::string password)
     : _password(std::move(password)), _algorithm(domain::EncryptionMode::TripleDesSha1), _algorithmResolved(false)
 {
-    if (_password.size() > MaxPasswordLength)
-    {
-        throw std::invalid_argument("password exceeds maximum supported length");
-    }
-
     _passwordUtf16Le = ToUtf16Le(_password);
 
     const auto ciphertext = page0.subspan(Page0VerifierOffset, Page0VerifierLength);
