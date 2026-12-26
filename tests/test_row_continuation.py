@@ -1,10 +1,14 @@
 from pathlib import Path
+
 from sqlce import SqlceDatabase
+
 from tests.infrastructure.custom_sdf import assert_table_rows_match_runtime
-from tests.infrastructure.sdf_factory import RemoteConnection
-from tests.infrastructure.sdf_factory import create_plain_database
-from tests.infrastructure.sdf_factory import execute_non_query
-from tests.infrastructure.sdf_factory import open_connection
+from tests.infrastructure.sdf_factory import (
+    RemoteConnection,
+    create_plain_database,
+    execute_non_query,
+    open_connection,
+)
 
 
 def test_sdf_reads_row_continuation_on_page_0x41(sdf_dir: Path) -> None:

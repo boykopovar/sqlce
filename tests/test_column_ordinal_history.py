@@ -1,9 +1,11 @@
 from tests.infrastructure.scenarios import SdfScenario
 from tests.infrastructure.sdf_factory import open_connection
-from tests.infrastructure.table_spec import ColumnSpec
-from tests.infrastructure.table_spec import TableSpec
-from tests.infrastructure.table_spec import assert_table_matches
-from tests.infrastructure.table_spec import build_table_via_column_history
+from tests.infrastructure.table_spec import (
+    ColumnSpec,
+    TableSpec,
+    assert_table_matches,
+    build_table_via_column_history,
+)
 
 ORDINAL_HISTORY_TABLE_SPEC = TableSpec(
     name="OrdinalHistoryAlpha",

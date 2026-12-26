@@ -2,8 +2,7 @@ import decimal
 from datetime import datetime
 from uuid import UUID
 
-from tests.infrastructure.table_spec import ColumnSpec
-from tests.infrastructure.table_spec import TableSpec
+from tests.infrastructure.table_spec import ColumnSpec, TableSpec
 
 SAMPLE_TABLE_SPEC = TableSpec(
     name="Sample",

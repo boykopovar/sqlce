@@ -1,14 +1,11 @@
 from typing import List
 
 import pytest
+from sqlce import LazyLob, TableRowIterator
 
-from sqlce import LazyLob
-from sqlce import TableRowIterator
 from tests.infrastructure.scenarios import SdfScenario
 from tests.infrastructure.sdf_factory import open_connection
-from tests.infrastructure.table_spec import ColumnSpec
-from tests.infrastructure.table_spec import TableSpec
-from tests.infrastructure.table_spec import build_table
+from tests.infrastructure.table_spec import ColumnSpec, TableSpec, build_table
 
 LAZY_MANY_ROWS_COUNT = 500
 

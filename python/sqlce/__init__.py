@@ -3,14 +3,16 @@ import decimal
 import uuid
 from typing import Dict, Union
 
-from sqlce._sqlce_native import ColumnSchema
-from sqlce._sqlce_native import EncryptionMode
-from sqlce._sqlce_native import FormatVersion
-from sqlce._sqlce_native import InvalidPasswordError
-from sqlce._sqlce_native import LazyLob
-from sqlce._sqlce_native import SqlceDatabase
-from sqlce._sqlce_native import TableRowIterator
-from sqlce._sqlce_native import UnsupportedEncryptionModeError
+from sqlce._sqlce_native import (
+    ColumnSchema,
+    EncryptionMode,
+    FormatVersion,
+    InvalidPasswordError,
+    LazyLob,
+    SqlceDatabase,
+    TableRowIterator,
+    UnsupportedEncryptionModeError,
+)
 
 ColumnValue = Union[
     None,

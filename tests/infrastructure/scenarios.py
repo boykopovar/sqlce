@@ -1,17 +1,17 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable
-from typing import Dict
-from typing import Optional
+from typing import Callable, Dict, Optional
 
-from tests.infrastructure.sdf_factory import ENGINE_DEFAULT_MODE
-from tests.infrastructure.sdf_factory import PLATFORM_DEFAULT_MODE
-from tests.infrastructure.sdf_factory import SDF_VERSION_35
-from tests.infrastructure.sdf_factory import SDF_VERSION_40
+from tests.infrastructure.sdf_factory import (
+    ENGINE_DEFAULT_MODE,
+    PLATFORM_DEFAULT_MODE,
+    SDF_VERSION_35,
+    SDF_VERSION_40,
+    create_engine_default_encrypted_database,
+    create_plain_database,
+    create_platform_default_encrypted_database,
+)
 from tests.infrastructure.sdf_factory import compact_database as sdf_compact_database
-from tests.infrastructure.sdf_factory import create_engine_default_encrypted_database
-from tests.infrastructure.sdf_factory import create_platform_default_encrypted_database
-from tests.infrastructure.sdf_factory import create_plain_database
 from tests.infrastructure.sdf_factory import open_connection as sdf_open_connection
 
 PLAIN_35 = "plain35"

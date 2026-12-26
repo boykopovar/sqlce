@@ -1,13 +1,14 @@
 from pathlib import Path
-from typing import List
-from typing import Tuple
+from typing import List, Tuple
 
 from tests.infrastructure.custom_sdf import assert_runtime_matches_native
-from tests.infrastructure.sdf_factory import RemoteConnection
-from tests.infrastructure.sdf_factory import create_plain_database
-from tests.infrastructure.sdf_factory import encode_sql_operation
-from tests.infrastructure.sdf_factory import execute_batch
-from tests.infrastructure.sdf_factory import open_connection
+from tests.infrastructure.sdf_factory import (
+    RemoteConnection,
+    create_plain_database,
+    encode_sql_operation,
+    execute_batch,
+    open_connection,
+)
 
 
 def test_sdf_reads_tables_beyond_first_map_b_range(sdf_dir: Path) -> None:

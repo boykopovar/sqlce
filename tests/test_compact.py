@@ -2,8 +2,7 @@ import pytest
 
 from tests.infrastructure.scenarios import SdfScenario
 from tests.infrastructure.sdf_factory import open_connection
-from tests.infrastructure.table_spec import assert_table_matches
-from tests.infrastructure.table_spec import build_table
+from tests.infrastructure.table_spec import assert_table_matches, build_table
 from tests.tables.sample_tables import SAMPLE_TABLE_SPEC
 
 

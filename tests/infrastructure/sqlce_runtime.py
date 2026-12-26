@@ -2,10 +2,7 @@ import atexit
 import itertools
 import multiprocessing as mp
 import os
-from typing import Any
-from typing import Dict
-from typing import Optional
-from typing import Sequence
+from typing import Any, Dict, Optional, Sequence
 
 ASSEMBLY_NAME = "System.Data.SqlServerCe"
 ASSEMBLY_FILE_NAME = f"{ASSEMBLY_NAME}.dll"

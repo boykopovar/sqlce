@@ -1,9 +1,7 @@
 import argparse
 import os
 
-from sqlce import InvalidPasswordError
-from sqlce import SqlceDatabase
-from sqlce import UnsupportedEncryptionModeError
+from sqlce import InvalidPasswordError, SqlceDatabase, UnsupportedEncryptionModeError
 
 RAW_DIR = os.path.join("research", "raw")
 

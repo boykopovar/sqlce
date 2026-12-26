@@ -1,6 +1,4 @@
-from tests.infrastructure.table_spec import ColumnSpec
-from tests.infrastructure.table_spec import IndexSpec
-from tests.infrastructure.table_spec import TableSpec
+from tests.infrastructure.table_spec import ColumnSpec, IndexSpec, TableSpec
 
 WIDE_CATALOG_TABLE_COUNT = 50
 COLUMNS_PER_TABLE = 9

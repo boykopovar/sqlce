@@ -1,13 +1,14 @@
 from pathlib import Path
 
 import pytest
+from sqlce import EncryptionMode, SqlceDatabase
 
-from sqlce import EncryptionMode
-from sqlce import SqlceDatabase
-from tests.infrastructure.scenarios import ENGINE_DEFAULT_40
-from tests.infrastructure.scenarios import PLATFORM_DEFAULT_40
-from tests.infrastructure.scenarios import PLAIN_40
-from tests.infrastructure.scenarios import build_scenario
+from tests.infrastructure.scenarios import (
+    ENGINE_DEFAULT_40,
+    PLAIN_40,
+    PLATFORM_DEFAULT_40,
+    build_scenario,
+)
 
 ENCRYPTED_SCENARIOS_WITH_EXPECTED_MODE = (
     (ENGINE_DEFAULT_40, EncryptionMode.AES256_SHA512),

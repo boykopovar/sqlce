@@ -1,20 +1,21 @@
 from tests.infrastructure.scenarios import SdfScenario
 from tests.infrastructure.sdf_factory import open_connection
-from tests.infrastructure.table_spec import assert_table_matches
-from tests.infrastructure.table_spec import build_table
-from tests.tables.edge_case_tables import DATETIME_EXTREMES_TABLE_SPEC
-from tests.tables.edge_case_tables import FLOAT_EXTREMES_TABLE_SPEC
-from tests.tables.edge_case_tables import GUID_EXTREMES_TABLE_SPEC
-from tests.tables.edge_case_tables import HUGE_BINARY_TABLE_SPEC
-from tests.tables.edge_case_tables import HUGE_TEXT_TABLE_SPEC
-from tests.tables.edge_case_tables import INTEGER_EXTREMES_TABLE_SPEC
-from tests.tables.edge_case_tables import MANY_BIT_COLUMNS_TABLE_SPEC
-from tests.tables.edge_case_tables import MANY_ROWS_TABLE_SPEC
-from tests.tables.edge_case_tables import MANY_TABLES_IN_ONE_FILE_SPECS
-from tests.tables.edge_case_tables import NULLABLE_EXTREMES_TABLE_SPEC
-from tests.tables.edge_case_tables import NUMERIC_EXTREMES_TABLE_SPEC
-from tests.tables.edge_case_tables import WIDE_MIXED_TYPES_TABLE_SPEC
-from tests.tables.edge_case_tables import WIDE_ROW_PAGE_SPLIT_TABLE_SPEC
+from tests.infrastructure.table_spec import assert_table_matches, build_table
+from tests.tables.edge_case_tables import (
+    DATETIME_EXTREMES_TABLE_SPEC,
+    FLOAT_EXTREMES_TABLE_SPEC,
+    GUID_EXTREMES_TABLE_SPEC,
+    HUGE_BINARY_TABLE_SPEC,
+    HUGE_TEXT_TABLE_SPEC,
+    INTEGER_EXTREMES_TABLE_SPEC,
+    MANY_BIT_COLUMNS_TABLE_SPEC,
+    MANY_ROWS_TABLE_SPEC,
+    MANY_TABLES_IN_ONE_FILE_SPECS,
+    NULLABLE_EXTREMES_TABLE_SPEC,
+    NUMERIC_EXTREMES_TABLE_SPEC,
+    WIDE_MIXED_TYPES_TABLE_SPEC,
+    WIDE_ROW_PAGE_SPLIT_TABLE_SPEC,
+)
 
 
 def _build_and_check(sdf_scenario: SdfScenario, spec) -> None:

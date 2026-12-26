@@ -1,12 +1,10 @@
 import pytest
-
 from sqlce import InvalidPasswordError
+
 from tests.infrastructure.scenarios import SdfScenario
 from tests.infrastructure.sdf_factory import open_connection
-from tests.infrastructure.table_spec import assert_table_matches
-from tests.infrastructure.table_spec import build_table
-from tests.tables.sample_tables import SAMPLE_TABLE_SPEC
-from tests.tables.sample_tables import ALL_COLUMN_TYPES_SPEC
+from tests.infrastructure.table_spec import assert_table_matches, build_table
+from tests.tables.sample_tables import ALL_COLUMN_TYPES_SPEC, SAMPLE_TABLE_SPEC
 
 
 def test_sdf_scenario_database_created_file_exists(sdf_scenario: SdfScenario) -> None:

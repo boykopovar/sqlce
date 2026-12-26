@@ -1,19 +1,22 @@
 from pathlib import Path
 
 import pytest
+from sqlce import EncryptionMode, SqlceDatabase
 
-from sqlce import EncryptionMode
-from sqlce import SqlceDatabase
-from tests.infrastructure.scenarios import ENGINE_DEFAULT_35
-from tests.infrastructure.scenarios import ENGINE_DEFAULT_40
-from tests.infrastructure.scenarios import PLATFORM_DEFAULT_35
-from tests.infrastructure.scenarios import PLATFORM_DEFAULT_40
-from tests.infrastructure.scenarios import build_scenario
+from tests.infrastructure.scenarios import (
+    ENGINE_DEFAULT_35,
+    ENGINE_DEFAULT_40,
+    PLATFORM_DEFAULT_35,
+    PLATFORM_DEFAULT_40,
+    build_scenario,
+)
 from tests.infrastructure.sdf_factory import open_connection
-from tests.infrastructure.table_spec import ColumnSpec
-from tests.infrastructure.table_spec import TableSpec
-from tests.infrastructure.table_spec import assert_table_matches
-from tests.infrastructure.table_spec import build_table
+from tests.infrastructure.table_spec import (
+    ColumnSpec,
+    TableSpec,
+    assert_table_matches,
+    build_table,
+)
 from tests.tables.sample_tables import SAMPLE_TABLE_SPEC
 
 SECOND_TABLE_SPEC = TableSpec(

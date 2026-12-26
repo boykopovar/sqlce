@@ -1,13 +1,8 @@
 import datetime
 import decimal
 import enum
-from typing import Dict
-from typing import Iterator
-from typing import List
-from typing import Optional
-from typing import Union
-from typing import overload
 import uuid
+from typing import Dict, Iterator, List, Optional, Union, overload
 
 class LazyLob:
     """

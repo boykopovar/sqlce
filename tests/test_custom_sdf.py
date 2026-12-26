@@ -2,8 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from tests.infrastructure.custom_sdf import assert_runtime_matches_native
-from tests.infrastructure.custom_sdf import discover_custom_sdf_files
+from tests.infrastructure.custom_sdf import (
+    assert_runtime_matches_native,
+    discover_custom_sdf_files,
+)
 
 BASE_DIR = Path(__file__).parent
 

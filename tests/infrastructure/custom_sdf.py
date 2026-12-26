@@ -1,18 +1,17 @@
 import decimal
 import math
 from pathlib import Path
-from typing import Any
-from typing import Dict
-from typing import List
-from typing import Tuple
+from typing import Any, Dict, List, Tuple
 
-from sqlce import FormatVersion
-from sqlce import SqlceDatabase
-from tests.infrastructure.sdf_factory import SDF_VERSION_35
-from tests.infrastructure.sdf_factory import SDF_VERSION_40
-from tests.infrastructure.sdf_factory import list_tables_via_runtime
-from tests.infrastructure.sdf_factory import open_connection
-from tests.infrastructure.sdf_factory import read_rows_via_runtime
+from sqlce import FormatVersion, SqlceDatabase
+
+from tests.infrastructure.sdf_factory import (
+    SDF_VERSION_35,
+    SDF_VERSION_40,
+    list_tables_via_runtime,
+    open_connection,
+    read_rows_via_runtime,
+)
 from tests.infrastructure.table_spec import assert_table_matches_runtime
 
 CUSTOM_SDF_DIR_NAME = "custom_sdf"

@@ -1,11 +1,6 @@
 import decimal
-from dataclasses import dataclass
-from dataclasses import field
-from typing import Any
-from typing import Dict
-from typing import List
-from typing import Optional
-from typing import Tuple
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -154,8 +149,10 @@ def _literal_key_value(value: Any) -> str:
 
 
 def _row_insert_operations(spec: "TableSpec"):
-    from tests.infrastructure.sdf_factory import encode_parameterized_operation
-    from tests.infrastructure.sdf_factory import encode_sql_operation
+    from tests.infrastructure.sdf_factory import (
+        encode_parameterized_operation,
+        encode_sql_operation,
+    )
 
     operations = []
     key_column = spec.columns[0].name
@@ -209,8 +206,7 @@ def _decoy_column_name(slot: int) -> str:
 
 
 def build_table_via_column_history(connection, spec: TableSpec, version: str = "4.0") -> None:
-    from tests.infrastructure.sdf_factory import encode_sql_operation
-    from tests.infrastructure.sdf_factory import execute_batch
+    from tests.infrastructure.sdf_factory import encode_sql_operation, execute_batch
 
     real_columns = spec.columns
     operations = []
