@@ -198,3 +198,7 @@ def create_engine_default_encrypted_database(
     return create_password_protected_database(
         sdf_dir, password, ENCRYPTION_MODE_ENGINE_DEFAULT, prefix, version
     )
+
+
+def identifier_lookup_via_runtime(connection: RemoteConnection, table_name: str, column_name: str) -> bool:
+    return runtime_call(connection._version, "identifier_lookup", connection._handle_id, table_name, column_name)

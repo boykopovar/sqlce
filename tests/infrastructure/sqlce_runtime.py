@@ -38,6 +38,7 @@ class _Dispatcher:
             "table_schema": self._table_schema,
             "row_count": self._row_count,
             "read_table": self._read_table,
+            "identifier_lookup": self._identifier_lookup,
         }
 
     def dispatch(self, method_name: str, *args: Any, **kwargs: Any) -> Any:
@@ -327,6 +328,18 @@ class _Dispatcher:
         if isinstance(value, System.String):
             return str(value)
         return value
+
+    def _identifier_lookup(self, handle_id: int, table_name: str, column_name: str) -> bool:
+        sqlserverce = self._load()
+        command = self._handles[handle_id].CreateCommand()
+        command.CommandText = f"SELECT COUNT(*) FROM [{table_name}] WHERE [{column_name}] = 1"
+        try:
+            command.ExecuteScalar()
+            return True
+        except sqlserverce.SqlCeException:
+            return False
+        finally:
+            command.Dispose()
 
     def _read_table(self, handle_id: int, table_name: str) -> Sequence[Dict[str, Any]]:
         connection = self._handles[handle_id]

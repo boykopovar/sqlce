@@ -1,3 +1,4 @@
+#include "sdf/domain/Identifier.hpp"
 #include "sdf/parsing/TableCatalogBuilder.hpp"
 
 #include <algorithm>
@@ -136,7 +137,10 @@ std::map<std::string, domain::TableDef> TableCatalogBuilder::BuildTables(const d
 
     for (PendingColumn& pending : pendingColumns)
     {
-        const auto it = tablesByName.find(pending.ownerTableName);
+        const auto folded = domain::FoldIdentifier(pending.ownerTableName);
+        const auto it = std::find_if(tablesByName.begin(), tablesByName.end(), [&folded](const auto& entry) {
+            return domain::FoldIdentifier(entry.first) == folded;
+        });
         if (it != tablesByName.end())
         {
             it->second.Columns().push_back(std::move(pending.columnDef));
