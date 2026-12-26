@@ -1,4 +1,7 @@
 import collections
+import datetime
+import decimal
+import uuid
 import hashlib
 
 from sqlce import LazyLob, SqlceDatabase
@@ -6,7 +9,28 @@ from sqlce import LazyLob, SqlceDatabase
 from tests.portable.codec import dumps
 
 
-def canonical_rows(rows, schema):
+SQL_TYPES = {
+    "tinyint": int,
+    "smallint": int,
+    "int": int,
+    "bigint": int,
+    "bit": bool,
+    "real": float,
+    "float": float,
+    "money": decimal.Decimal,
+    "numeric": decimal.Decimal,
+    "datetime": datetime.datetime,
+    "uniqueidentifier": uuid.UUID,
+    "nchar": str,
+    "nvarchar": str,
+    "ntext": str,
+    "binary": bytes,
+    "varbinary": bytes,
+    "image": bytes,
+}
+
+
+def canonical_rows(rows, schema, native=False):
     result = []
     for row in rows:
         cells = {}
@@ -15,6 +39,11 @@ def canonical_rows(rows, schema):
             value = row[name]
             if isinstance(value, LazyLob):
                 value = value.read()
+            expected_type = SQL_TYPES[column["type_name"]]
+            if native and column["type_name"] == "money":
+                expected_type = float
+            if value is not None:
+                assert type(value) is expected_type, (name, type(value), expected_type)
             if value is not None and column["type_name"] == "money":
                 value = float(value)
             cells[name] = value
@@ -42,8 +71,13 @@ def test_reference(reference_case):
                 assert getattr(actual, field) == expected[field], (name, field)
         assert db.row_count(name) == table["count"]
         expected = canonical_rows(table["rows"], schema)
-        assert canonical_rows(db.read_table(name), schema) == expected, name
-        assert canonical_rows(list(db.iterate_table(name)), schema) == expected, name
+        assert canonical_rows(db.read_table(name), schema, native=True) == expected, (
+            name
+        )
+        assert (
+            canonical_rows(list(db.iterate_table(name)), schema, native=True)
+            == expected
+        ), name
 
 
 def test_identifier_reference(reference_case):
