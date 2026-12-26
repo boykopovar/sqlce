@@ -14,12 +14,12 @@ namespace sdf::parsing
 namespace
 {
 
-std::vector<const domain::ColumnDef*> FixedColumnsOf(const domain::TableDef& table)
+std::vector<const domain::ColumnDef*> FixedColumnsOf(const domain::TableDef& table, std::size_t recordColumns)
 {
     std::vector<const domain::ColumnDef*> result;
     for (const domain::ColumnDef& column : table.Columns())
     {
-        if (!column.IsBit() && !column.IsVarLength())
+        if (column.Ordinal() < recordColumns && !column.IsBit() && !column.IsVarLength())
         {
             result.push_back(&column);
         }
@@ -27,12 +27,12 @@ std::vector<const domain::ColumnDef*> FixedColumnsOf(const domain::TableDef& tab
     return result;
 }
 
-std::vector<const domain::ColumnDef*> BitColumnsOf(const domain::TableDef& table)
+std::vector<const domain::ColumnDef*> BitColumnsOf(const domain::TableDef& table, std::size_t recordColumns)
 {
     std::vector<const domain::ColumnDef*> result;
     for (const domain::ColumnDef& column : table.Columns())
     {
-        if (column.IsBit())
+        if (column.Ordinal() < recordColumns && column.IsBit())
         {
             result.push_back(&column);
         }
@@ -40,12 +40,12 @@ std::vector<const domain::ColumnDef*> BitColumnsOf(const domain::TableDef& table
     return result;
 }
 
-std::vector<const domain::ColumnDef*> VarColumnsOf(const domain::TableDef& table)
+std::vector<const domain::ColumnDef*> VarColumnsOf(const domain::TableDef& table, std::size_t recordColumns)
 {
     std::vector<const domain::ColumnDef*> result;
     for (const domain::ColumnDef& column : table.Columns())
     {
-        if (column.IsVarLength())
+        if (column.Ordinal() < recordColumns && column.IsVarLength())
         {
             result.push_back(&column);
         }
@@ -76,8 +76,10 @@ domain::Row RowDecoder::Decode(const domain::TableDef& table, std::span<const st
     const std::vector<domain::ColumnDef>& columns = table.Columns();
     const std::size_t columnCount = columns.size();
 
-    const std::size_t presenceBytes = (columnCount + 7) / 8;
-    const std::vector<const domain::ColumnDef*> bitColumns = BitColumnsOf(table);
+    const std::size_t headerColumns = infrastructure::ReadUInt16LE(rowBytes, 0);
+    const std::size_t recordColumns = headerColumns > 0 && headerColumns <= columnCount ? headerColumns : columnCount;
+    const std::size_t presenceBytes = (recordColumns + 7) / 8;
+    const std::vector<const domain::ColumnDef*> bitColumns = BitColumnsOf(table, recordColumns);
     const std::size_t bitRegionBytes = (bitColumns.size() + 7) / 8;
 
     std::size_t offset = RowInternalHeaderLength;
@@ -94,7 +96,7 @@ domain::Row RowDecoder::Decode(const domain::TableDef& table, std::span<const st
     domain::Row row;
     std::vector<domain::ColumnValue> valuesByOrdinalIndex(columnCount);
 
-    const std::vector<const domain::ColumnDef*> fixedColumns = FixedColumnsOf(table);
+    const std::vector<const domain::ColumnDef*> fixedColumns = FixedColumnsOf(table, recordColumns);
     for (const domain::ColumnDef* column : fixedColumns)
     {
         const std::size_t size = column->FixedSize();
@@ -144,7 +146,7 @@ domain::Row RowDecoder::Decode(const domain::TableDef& table, std::span<const st
         }
     }
 
-    const std::vector<const domain::ColumnDef*> varColumns = VarColumnsOf(table);
+    const std::vector<const domain::ColumnDef*> varColumns = VarColumnsOf(table, recordColumns);
     if (!varColumns.empty())
     {
         bool allNull = true;
@@ -320,4 +322,4 @@ domain::ColumnValue RowDecoder::DecodeLob(
     return domain::ColumnValue(domain::ColumnValueStorage(domain::LazyLob(source, isText, compressed)));
 }
 
-}
+}
