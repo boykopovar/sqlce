@@ -1,6 +1,7 @@
 #include "sdf/application/SqlceDatabase.hpp"
 
 #include <algorithm>
+#include "sdf/domain/Identifier.hpp"
 #include <optional>
 #include <span>
 #include <stdexcept>
@@ -62,7 +63,14 @@ std::vector<std::string> SqlceDatabase::ListTables() const
 
 const domain::TableDef& SqlceDatabase::RequireTable(const std::string& tableName) const
 {
-    const auto it = _tables.find(tableName);
+    auto it = _tables.find(tableName);
+    if (it == _tables.end())
+    {
+        const auto folded = domain::FoldIdentifier(tableName);
+        it = std::find_if(_tables.begin(), _tables.end(), [&folded](const auto& entry) {
+            return domain::FoldIdentifier(entry.first) == folded;
+        });
+    }
     if (it == _tables.end())
     {
         throw std::out_of_range("no such table: " + tableName);

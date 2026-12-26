@@ -1,3 +1,4 @@
+#include "sdf/domain/Identifier.hpp"
 #include "sdf/domain/Row.hpp"
 
 #include <algorithm>
@@ -18,7 +19,7 @@ const std::vector<std::pair<std::string, ColumnValue>>& Row::Values() const
 const ColumnValue* Row::Find(const std::string& columnName) const
 {
     const auto it = std::find_if(
-        _values.begin(), _values.end(), [&columnName](const auto& entry) { return entry.first == columnName; });
+        _values.begin(), _values.end(), [&columnName](const auto& entry) { return entry.first == columnName || FoldIdentifier(entry.first) == FoldIdentifier(columnName); });
     if (it == _values.end())
     {
         return nullptr;

@@ -1,6 +1,7 @@
 #include "sdf/parsing/CatalogRowDecoder.hpp"
 
 #include <array>
+#include "sdf/domain/TextDecoder.hpp"
 #include <vector>
 
 #include "sdf/infrastructure/BinaryReader.hpp"
@@ -67,17 +68,13 @@ void AssignField(CatalogRow& row, std::string_view name, std::uint64_t rawValue)
     }
 }
 
-std::string DecodeNarrowFromWide(std::span<const std::uint8_t> chunk)
+std::string DecodeIdentifier(std::span<const std::uint8_t> chunk, bool compressed)
 {
-    std::string result;
-    result.reserve(chunk.size());
-    for (const std::uint8_t byte : chunk)
+    auto result = domain::DecodeText(chunk, compressed);
+    const auto end = result.find('\0');
+    if (end != std::string::npos)
     {
-        if (byte == 0)
-        {
-            break;
-        }
-        result.push_back(static_cast<char>(byte));
+        result.resize(end);
     }
     return result;
 }
@@ -264,11 +261,11 @@ std::optional<CatalogRow> CatalogRowDecoder::Decode(std::span<const std::uint8_t
 
         if (field.name == "SysObjectOwner")
         {
-            row.objectOwner = DecodeNarrowFromWide(chunk);
+            row.objectOwner = DecodeIdentifier(chunk, (entries[varColumnIndex] & VarDirectoryCompressedFlag) != 0);
         }
         else if (field.name == "SysObjectName")
         {
-            row.objectName = DecodeNarrowFromWide(chunk);
+            row.objectName = DecodeIdentifier(chunk, (entries[varColumnIndex] & VarDirectoryCompressedFlag) != 0);
         }
 
         ++varColumnIndex;

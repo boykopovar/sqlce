@@ -109,7 +109,7 @@ constexpr char TableRowIteratorDoc[]
 
 py::dict RowToDict(const domain::Row& row)
 {
-    py::dict result;
+    py::dict result = py::module_::import("sqlce._row").attr("RowDict")();
     for (const auto& [columnName, value] : row.Values())
     {
         result[py::str(columnName)] = ToPyObject(value);
