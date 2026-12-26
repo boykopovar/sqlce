@@ -89,6 +89,8 @@ class _Dispatcher:
             "float": System.Data.SqlDbType.Float,
             "real": System.Data.SqlDbType.Real,
             "money": System.Data.SqlDbType.Money,
+            "numeric": System.Data.SqlDbType.Decimal,
+            "decimal": System.Data.SqlDbType.Decimal,
             "bit": System.Data.SqlDbType.Bit,
             "datetime": System.Data.SqlDbType.DateTime,
             "uniqueidentifier": System.Data.SqlDbType.UniqueIdentifier,
@@ -153,6 +155,8 @@ class _Dispatcher:
             return None
         if value is None:
             return 1
+        if base_type in ("nvarchar", "nchar", "ntext"):
+            return max(len(value.encode("utf-16le")) // 2, 1)
         return max(len(value), 1)
 
     @staticmethod
@@ -316,7 +320,7 @@ class _Dispatcher:
         if isinstance(value, System.Decimal):
             import decimal
 
-            return decimal.Decimal(str(value))
+            return decimal.Decimal(value.ToString(System.Globalization.CultureInfo.InvariantCulture))
         if isinstance(value, System.Array[System.Byte]):
             return bytes(bytearray(value))
         if isinstance(value, System.Boolean):
@@ -351,7 +355,15 @@ class _Dispatcher:
             while reader.Read():
                 row = {}
                 for index in range(reader.FieldCount):
-                    row[reader.GetName(index)] = self._clr_field_to_python(reader.GetValue(index))
+                    if reader.GetDataTypeName(index).lower() in ("numeric", "decimal") and not reader.IsDBNull(index):
+                        import decimal
+
+                        number = reader.GetSqlDecimal(index)
+                        coefficient = sum((int(word) & 0xFFFFFFFF) << (32 * i) for i, word in enumerate(number.Data))
+                        value = decimal.Decimal((0 if number.IsPositive else 1, tuple(map(int, str(coefficient))), -int(number.Scale)))
+                    else:
+                        value = self._clr_field_to_python(reader.GetValue(index))
+                    row[reader.GetName(index)] = value
                 rows.append(row)
         finally:
             reader.Close()
