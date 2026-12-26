@@ -3,7 +3,7 @@ import math
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from sqlce import FormatVersion, SqlceDatabase
+from sqlce import FormatVersion, LazyLob, SqlceDatabase
 
 from tests.infrastructure.sdf_factory import (
     SDF_VERSION_35,
@@ -40,6 +40,8 @@ def runtime_version_for_file(path: Path) -> str:
 
 
 def _normalize_cell(value: Any) -> Any:
+    if isinstance(value, LazyLob):
+        value = value.read()
     if isinstance(value, decimal.Decimal):
         return ("decimal", value.normalize())
     if isinstance(value, float):
