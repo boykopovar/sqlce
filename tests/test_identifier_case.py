@@ -33,3 +33,37 @@ def test_column_name_case(named_table) -> None:
         assert "missing" not in row
         with pytest.raises(KeyError):
             row["missing"]
+
+@pytest.mark.parametrize("stored, lookup", [
+    ("Straße", "STRASSE"),
+    ("ẞ", "ß"),
+    ("Σ", "ς"),
+    ("Σ", "σ"),
+    ("I", "ı"),
+    ("I", "i"),
+    ("İ", "i"),
+    ("é", "e"),
+    ("Ａ", "A"),
+    ("ﬀ", "ff"),
+    ("K", "K"),
+])
+def test_identifier_edge_cases_match_engine(sdf_scenario: SdfScenario, stored: str, lookup: str) -> None:
+    from tests.infrastructure.sdf_factory import identifier_lookup_via_runtime
+
+    table, column = "T" + stored, "C" + stored
+    table_lookup, column_lookup = "T" + lookup, "C" + lookup
+    with sdf_scenario.open_connection() as connection:
+        execute_non_query(connection, f"CREATE TABLE [{table}] ([{column}] int)")
+        execute_non_query(connection, f"INSERT INTO [{table}] VALUES (1)")
+        assert identifier_lookup_via_runtime(connection, table, column)
+        table_found = identifier_lookup_via_runtime(connection, table_lookup, column)
+        column_found = identifier_lookup_via_runtime(connection, table, column_lookup)
+
+    db = sdf_scenario.open_database()
+    try:
+        db.read_table(table_lookup)
+        native_table_found = True
+    except IndexError:
+        native_table_found = False
+    row = db.read_table(table)[0]
+    assert (native_table_found, column_lookup in row) == (table_found, column_found)
