@@ -155,6 +155,8 @@ class _Dispatcher:
             return None
         if value is None:
             return 1
+        if base_type in ("nvarchar", "nchar", "ntext"):
+            return max(len(value.encode("utf-16le")) // 2, 1)
         return max(len(value), 1)
 
     @staticmethod

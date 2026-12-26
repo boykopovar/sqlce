@@ -1,5 +1,6 @@
 import argparse
 import dataclasses
+import datetime
 import hashlib
 import importlib
 import json
@@ -78,7 +79,7 @@ def generate(output):
         execute_non_query,
         read_rows_via_runtime,
     )
-    from tests.infrastructure.table_spec import TableSpec, build_table
+    from tests.infrastructure.table_spec import ColumnSpec, TableSpec, build_table
 
     output.mkdir(parents=True, exist_ok=False)
     working = output / "working"
@@ -95,6 +96,27 @@ def generate(output):
             for spec in values:
                 if isinstance(spec, TableSpec):
                     specs[spec.name] = spec
+    specs["WireEdges"] = TableSpec(
+        name="WireEdges",
+        columns=(
+            ColumnSpec("Id", "int"),
+            ColumnSpec("Label", "nvarchar(100)"),
+            ColumnSpec("Body", "ntext"),
+            ColumnSpec("Payload", "image"),
+            ColumnSpec("Stamp", "datetime"),
+        ),
+        rows=(
+            (
+                1,
+                "Text\U0001f600é",
+                "Text\U0001f600é" * 1000,
+                bytes(range(256)) * 30,
+                datetime.datetime(2020, 1, 1, 0, 0, 0, 3000),
+            ),
+            (2, "", "", b"", datetime.datetime(2020, 1, 1, 0, 0, 0, 7000)),
+            (3, None, None, None, datetime.datetime(2020, 1, 1, 23, 59, 59, 997000)),
+        ),
+    )
     all_types = specs["AllColumnTypes"]
     specs[all_types.name] = dataclasses.replace(
         all_types,
