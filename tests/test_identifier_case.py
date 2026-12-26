@@ -67,3 +67,10 @@ def test_identifier_edge_cases_match_engine(sdf_scenario: SdfScenario, stored: s
         native_table_found = False
     row = db.read_table(table)[0]
     assert (native_table_found, column_lookup in row) == (table_found, column_found)
+    if column_found:
+        assert row[column_lookup] == 1
+        assert row.get(column_lookup) == 1
+    else:
+        with pytest.raises(KeyError):
+            row[column_lookup]
+        assert row.get(column_lookup) is None

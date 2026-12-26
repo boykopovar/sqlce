@@ -8,7 +8,7 @@
 namespace sdf::domain
 {
 
-inline std::string FoldIdentifier(const std::string& value)
+inline std::string FoldIdentifier(const std::string& value, bool ignoreWidth = false)
 {
     struct Range { char32_t first; char32_t last; unsigned step; int delta; };
     static constexpr Range ranges[] = {
@@ -213,6 +213,10 @@ inline std::string FoldIdentifier(const std::string& value)
     std::u32string folded;
     for (char32_t point : decoded)
     {
+        if (ignoreWidth && point >= 0xFF01 && point <= 0xFF5E)
+        {
+            point -= 0xFEE0;
+        }
         switch (point)
         {
         case 0xDF: folded += U"\U00000073\U00000073"; continue;
